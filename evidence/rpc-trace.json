@@ -1,0 +1,781 @@
+{
+  "start": {
+    "message": "Đã khởi động node.",
+    "ok": true,
+    "stable": true
+  },
+  "lookup": {
+    "elapsed_ms": 5.4,
+    "ok": true,
+    "owner": {
+      "epoch": 3844346465500,
+      "host": "127.0.0.1",
+      "id": 12,
+      "port": 5004
+    },
+    "trace": [
+      {
+        "at": 1,
+        "next": {
+          "epoch": 3844254065422,
+          "host": "127.0.0.1",
+          "id": 8,
+          "port": 5003
+        },
+        "reason": "Closest preceding finger"
+      },
+      {
+        "at": 8,
+        "next": {
+          "epoch": 3844346465500,
+          "host": "127.0.0.1",
+          "id": 12,
+          "port": 5004
+        },
+        "reason": "Khóa thuộc (node hiện tại, successor]"
+      }
+    ]
+  },
+  "sent": {
+    "elapsed_ms": 155.7,
+    "ok": true,
+    "result": {
+      "ack": "b194c256-97f6-4431-849d-20d8533c2495",
+      "destination": {
+        "epoch": 3844346465500,
+        "host": "127.0.0.1",
+        "id": 12,
+        "port": 5004
+      },
+      "ok": true,
+      "owner": {
+        "epoch": 3844346465500,
+        "host": "127.0.0.1",
+        "id": 12,
+        "port": 5004
+      },
+      "trace": [
+        {
+          "at": 1,
+          "next": {
+            "epoch": 3844254065422,
+            "host": "127.0.0.1",
+            "id": 8,
+            "port": 5003
+          },
+          "reason": "Closest preceding finger"
+        },
+        {
+          "at": 8,
+          "next": {
+            "epoch": 3844346465500,
+            "host": "127.0.0.1",
+            "id": 12,
+            "port": 5004
+          },
+          "reason": "Khóa thuộc (node hiện tại, successor]"
+        }
+      ]
+    }
+  },
+  "move": {
+    "message": "Đã chuyển D sang port 6004.",
+    "ok": true,
+    "stable": true
+  },
+  "moved": {
+    "elapsed_ms": 5.9,
+    "ok": true,
+    "result": {
+      "ack": "682ffbcd-4232-4be1-a3db-286e0f5e1388",
+      "destination": {
+        "epoch": 3848549101843,
+        "host": "127.0.0.1",
+        "id": 12,
+        "port": 6004
+      },
+      "ok": true,
+      "owner": {
+        "epoch": 3848549101843,
+        "host": "127.0.0.1",
+        "id": 12,
+        "port": 6004
+      },
+      "trace": [
+        {
+          "at": 1,
+          "next": {
+            "epoch": 3844254065422,
+            "host": "127.0.0.1",
+            "id": 8,
+            "port": 5003
+          },
+          "reason": "Closest preceding finger"
+        },
+        {
+          "at": 8,
+          "next": {
+            "epoch": 3848549101843,
+            "host": "127.0.0.1",
+            "id": 12,
+            "port": 6004
+          },
+          "reason": "Khóa thuộc (node hiện tại, successor]"
+        }
+      ]
+    }
+  },
+  "stop": {
+    "message": "Đã ngắt node C; các node còn lại đã ổn định.",
+    "ok": true,
+    "stable": true
+  },
+  "restart": {
+    "message": "Đã khởi động node.",
+    "ok": true,
+    "stable": true
+  },
+  "state": {
+    "events": [
+      {
+        "id": 1,
+        "kind": "start",
+        "message": "Khởi động A · ID 1 · port 5001",
+        "timestamp": 1798654088.4268188
+      },
+      {
+        "id": 2,
+        "kind": "start",
+        "message": "Khởi động B · ID 4 · port 5002",
+        "timestamp": 1798654089.030736
+      },
+      {
+        "id": 3,
+        "kind": "start",
+        "message": "Khởi động C · ID 8 · port 5003",
+        "timestamp": 1798654089.1830485
+      },
+      {
+        "id": 4,
+        "kind": "start",
+        "message": "Khởi động D · ID 12 · port 5004",
+        "timestamp": 1798654089.3354125
+      },
+      {
+        "id": 5,
+        "kind": "ready",
+        "message": "Các node đã khởi động. Vòng và finger table đã ổn định.",
+        "timestamp": 1798654091.9363248
+      },
+      {
+        "id": 6,
+        "kind": "lookup",
+        "message": "Node 1 tìm khóa 10 → owner 12.",
+        "timestamp": 1798654092.006943
+      },
+      {
+        "id": 7,
+        "kind": "message",
+        "message": "A → D: đã nhận ACK từ port 5004; tin nằm trong RAM của node nhận.",
+        "timestamp": 1798654092.2908032
+      },
+      {
+        "id": 8,
+        "kind": "stop",
+        "message": "Dừng D · ID 12. Dữ liệu RAM của node đã mất.",
+        "timestamp": 1798654093.5196662
+      },
+      {
+        "id": 9,
+        "kind": "start",
+        "message": "Khởi động D · ID 12 · port 6004",
+        "timestamp": 1798654093.5205553
+      },
+      {
+        "id": 10,
+        "kind": "move",
+        "message": "D giữ ID 12: 5004 → 6004. Hộp thư bắt đầu lại; địa chỉ và định tuyến được cập nhật qua các node còn sống.",
+        "timestamp": 1798654095.8237047
+      },
+      {
+        "id": 11,
+        "kind": "message",
+        "message": "A → D: đã nhận ACK từ port 6004; tin nằm trong RAM của node nhận.",
+        "timestamp": 1798654095.8403592
+      },
+      {
+        "id": 12,
+        "kind": "crash",
+        "message": "Ngắt đột ngột C · ID 8. Dữ liệu RAM của node đã mất.",
+        "timestamp": 1798654095.850754
+      },
+      {
+        "id": 13,
+        "kind": "message",
+        "message": "A → D: đã nhận ACK từ port 6004; tin nằm trong RAM của node nhận.",
+        "timestamp": 1798654098.017036
+      },
+      {
+        "id": 14,
+        "kind": "start",
+        "message": "Khởi động C · ID 8 · port 5003",
+        "timestamp": 1798654098.024227
+      },
+      {
+        "id": 15,
+        "kind": "ready",
+        "message": "Các node đã khởi động. Vòng và finger table đã ổn định.",
+        "timestamp": 1798654100.4751308
+      }
+    ],
+    "nodes": [
+      {
+        "id": 1,
+        "name": "A",
+        "online": true,
+        "port": 5001,
+        "state": {
+          "fingers": [
+            {
+              "index": 1,
+              "peer": {
+                "epoch": 3844066056047,
+                "host": "127.0.0.1",
+                "id": 4,
+                "port": 5002
+              },
+              "start": 2
+            },
+            {
+              "index": 2,
+              "peer": {
+                "epoch": 3844066056047,
+                "host": "127.0.0.1",
+                "id": 4,
+                "port": 5002
+              },
+              "start": 3
+            },
+            {
+              "index": 3,
+              "peer": {
+                "epoch": 3853113809736,
+                "host": "127.0.0.1",
+                "id": 8,
+                "port": 5003
+              },
+              "start": 5
+            },
+            {
+              "index": 4,
+              "peer": {
+                "epoch": 3848549101843,
+                "host": "127.0.0.1",
+                "id": 12,
+                "port": 6004
+              },
+              "start": 9
+            }
+          ],
+          "inbox": [],
+          "message_count": 0,
+          "ok": true,
+          "peer": {
+            "epoch": 3843912297827,
+            "host": "127.0.0.1",
+            "id": 1,
+            "port": 5001
+          },
+          "predecessor": {
+            "epoch": 3848549101843,
+            "host": "127.0.0.1",
+            "id": 12,
+            "port": 6004
+          },
+          "ready": true,
+          "registry": {
+            "1": {
+              "epoch": 3843912297827,
+              "host": "127.0.0.1",
+              "id": 1,
+              "port": 5001
+            },
+            "12": {
+              "epoch": 3848549101843,
+              "host": "127.0.0.1",
+              "id": 12,
+              "port": 6004
+            },
+            "4": {
+              "epoch": 3844066056047,
+              "host": "127.0.0.1",
+              "id": 4,
+              "port": 5002
+            },
+            "8": {
+              "epoch": 3853113809736,
+              "host": "127.0.0.1",
+              "id": 8,
+              "port": 5003
+            }
+          },
+          "successors": [
+            {
+              "epoch": 3844066056047,
+              "host": "127.0.0.1",
+              "id": 4,
+              "port": 5002
+            },
+            {
+              "epoch": 3853113809736,
+              "host": "127.0.0.1",
+              "id": 8,
+              "port": 5003
+            },
+            {
+              "epoch": 3848549101843,
+              "host": "127.0.0.1",
+              "id": 12,
+              "port": 6004
+            }
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "name": "B",
+        "online": true,
+        "port": 5002,
+        "state": {
+          "fingers": [
+            {
+              "index": 1,
+              "peer": {
+                "epoch": 3853113809736,
+                "host": "127.0.0.1",
+                "id": 8,
+                "port": 5003
+              },
+              "start": 5
+            },
+            {
+              "index": 2,
+              "peer": {
+                "epoch": 3853113809736,
+                "host": "127.0.0.1",
+                "id": 8,
+                "port": 5003
+              },
+              "start": 6
+            },
+            {
+              "index": 3,
+              "peer": {
+                "epoch": 3853113809736,
+                "host": "127.0.0.1",
+                "id": 8,
+                "port": 5003
+              },
+              "start": 8
+            },
+            {
+              "index": 4,
+              "peer": {
+                "epoch": 3848549101843,
+                "host": "127.0.0.1",
+                "id": 12,
+                "port": 6004
+              },
+              "start": 12
+            }
+          ],
+          "inbox": [],
+          "message_count": 0,
+          "ok": true,
+          "peer": {
+            "epoch": 3844066056047,
+            "host": "127.0.0.1",
+            "id": 4,
+            "port": 5002
+          },
+          "predecessor": {
+            "epoch": 3843912297827,
+            "host": "127.0.0.1",
+            "id": 1,
+            "port": 5001
+          },
+          "ready": true,
+          "registry": {
+            "1": {
+              "epoch": 3843912297827,
+              "host": "127.0.0.1",
+              "id": 1,
+              "port": 5001
+            },
+            "12": {
+              "epoch": 3848549101843,
+              "host": "127.0.0.1",
+              "id": 12,
+              "port": 6004
+            },
+            "4": {
+              "epoch": 3844066056047,
+              "host": "127.0.0.1",
+              "id": 4,
+              "port": 5002
+            },
+            "8": {
+              "epoch": 3853113809736,
+              "host": "127.0.0.1",
+              "id": 8,
+              "port": 5003
+            }
+          },
+          "successors": [
+            {
+              "epoch": 3853113809736,
+              "host": "127.0.0.1",
+              "id": 8,
+              "port": 5003
+            },
+            {
+              "epoch": 3848549101843,
+              "host": "127.0.0.1",
+              "id": 12,
+              "port": 6004
+            },
+            {
+              "epoch": 3843912297827,
+              "host": "127.0.0.1",
+              "id": 1,
+              "port": 5001
+            }
+          ]
+        }
+      },
+      {
+        "id": 8,
+        "name": "C",
+        "online": true,
+        "port": 5003,
+        "state": {
+          "fingers": [
+            {
+              "index": 1,
+              "peer": {
+                "epoch": 3848549101843,
+                "host": "127.0.0.1",
+                "id": 12,
+                "port": 6004
+              },
+              "start": 9
+            },
+            {
+              "index": 2,
+              "peer": {
+                "epoch": 3848549101843,
+                "host": "127.0.0.1",
+                "id": 12,
+                "port": 6004
+              },
+              "start": 10
+            },
+            {
+              "index": 3,
+              "peer": {
+                "epoch": 3848549101843,
+                "host": "127.0.0.1",
+                "id": 12,
+                "port": 6004
+              },
+              "start": 12
+            },
+            {
+              "index": 4,
+              "peer": {
+                "epoch": 3843912297827,
+                "host": "127.0.0.1",
+                "id": 1,
+                "port": 5001
+              },
+              "start": 0
+            }
+          ],
+          "inbox": [],
+          "message_count": 0,
+          "ok": true,
+          "peer": {
+            "epoch": 3853113809736,
+            "host": "127.0.0.1",
+            "id": 8,
+            "port": 5003
+          },
+          "predecessor": {
+            "epoch": 3844066056047,
+            "host": "127.0.0.1",
+            "id": 4,
+            "port": 5002
+          },
+          "ready": true,
+          "registry": {
+            "1": {
+              "epoch": 3843912297827,
+              "host": "127.0.0.1",
+              "id": 1,
+              "port": 5001
+            },
+            "4": {
+              "epoch": 3844066056047,
+              "host": "127.0.0.1",
+              "id": 4,
+              "port": 5002
+            },
+            "8": {
+              "epoch": 3853113809736,
+              "host": "127.0.0.1",
+              "id": 8,
+              "port": 5003
+            }
+          },
+          "successors": [
+            {
+              "epoch": 3848549101843,
+              "host": "127.0.0.1",
+              "id": 12,
+              "port": 6004
+            },
+            {
+              "epoch": 3843912297827,
+              "host": "127.0.0.1",
+              "id": 1,
+              "port": 5001
+            },
+            {
+              "epoch": 3844066056047,
+              "host": "127.0.0.1",
+              "id": 4,
+              "port": 5002
+            }
+          ]
+        }
+      },
+      {
+        "id": 12,
+        "name": "D",
+        "online": true,
+        "port": 6004,
+        "state": {
+          "fingers": [
+            {
+              "index": 1,
+              "peer": {
+                "epoch": 3843912297827,
+                "host": "127.0.0.1",
+                "id": 1,
+                "port": 5001
+              },
+              "start": 13
+            },
+            {
+              "index": 2,
+              "peer": {
+                "epoch": 3843912297827,
+                "host": "127.0.0.1",
+                "id": 1,
+                "port": 5001
+              },
+              "start": 14
+            },
+            {
+              "index": 3,
+              "peer": {
+                "epoch": 3843912297827,
+                "host": "127.0.0.1",
+                "id": 1,
+                "port": 5001
+              },
+              "start": 0
+            },
+            {
+              "index": 4,
+              "peer": {
+                "epoch": 3844066056047,
+                "host": "127.0.0.1",
+                "id": 4,
+                "port": 5002
+              },
+              "start": 4
+            }
+          ],
+          "inbox": [
+            {
+              "message": "Tin sau khi D đổi port",
+              "message_id": "682ffbcd-4232-4be1-a3db-286e0f5e1388",
+              "received_at": 1798654095.839627,
+              "sender": "N1"
+            },
+            {
+              "message": "Gửi khi C offline",
+              "message_id": "93841b7f-aa1c-438a-9f7c-0808ee67bbc1",
+              "received_at": 1798654098.016352,
+              "sender": "N1"
+            }
+          ],
+          "message_count": 2,
+          "ok": true,
+          "peer": {
+            "epoch": 3848549101843,
+            "host": "127.0.0.1",
+            "id": 12,
+            "port": 6004
+          },
+          "predecessor": {
+            "epoch": 3853113809736,
+            "host": "127.0.0.1",
+            "id": 8,
+            "port": 5003
+          },
+          "ready": true,
+          "registry": {
+            "12": {
+              "epoch": 3848549101843,
+              "host": "127.0.0.1",
+              "id": 12,
+              "port": 6004
+            },
+            "4": {
+              "epoch": 3844066056047,
+              "host": "127.0.0.1",
+              "id": 4,
+              "port": 5002
+            },
+            "8": {
+              "epoch": 3853113809736,
+              "host": "127.0.0.1",
+              "id": 8,
+              "port": 5003
+            }
+          },
+          "successors": [
+            {
+              "epoch": 3843912297827,
+              "host": "127.0.0.1",
+              "id": 1,
+              "port": 5001
+            },
+            {
+              "epoch": 3844066056047,
+              "host": "127.0.0.1",
+              "id": 4,
+              "port": 5002
+            },
+            {
+              "epoch": 3853113809736,
+              "host": "127.0.0.1",
+              "id": 8,
+              "port": 5003
+            }
+          ]
+        }
+      }
+    ],
+    "operation": null,
+    "stable": true
+  },
+  "logs": {
+    "1": [
+      "01:08:08 [N1] READY id=1 address=127.0.0.1:5001; Ctrl+C để dừng",
+      "01:08:09 [N1] ADDRESS_UPDATE id=4 address=127.0.0.1:5002 epoch=3844066056047",
+      "01:08:09 [N1] ADDRESS_UPDATE id=8 address=127.0.0.1:5003 epoch=3844254065422",
+      "01:08:09 [N1] ADDRESS_UPDATE id=12 address=127.0.0.1:5004 epoch=3844346465500",
+      "01:08:09 [N1] LOOKUP key=8 -> finger node=4",
+      "01:08:10 [N1] LOOKUP key=5 -> finger node=4",
+      "01:08:11 [N1] LOOKUP key=9 -> finger node=8",
+      "01:08:12 [N1] LOOKUP key=10 -> finger node=8",
+      "01:08:12 [N1] LOOKUP key=12 -> finger node=8",
+      "01:08:12 [N1] SENT to=12 address=127.0.0.1:5004 ACK=b194c256-97f6-4431-849d-20d8533c2495",
+      "01:08:12 [N1] LOOKUP key=5 -> finger node=4",
+      "01:08:12 [N1] LOOKUP key=8 -> finger node=4",
+      "01:08:12 [N1] LOOKUP key=12 -> finger node=8",
+      "01:08:13 [N1] LOOKUP key=9 -> finger node=8",
+      "01:08:13 [N1] LOOKUP key=12 -> finger node=8",
+      "01:08:13 [N1] LOOKUP key=13 -> finger node=8",
+      "01:08:13 [N1] ADDRESS_UPDATE id=12 address=127.0.0.1:6004 epoch=3848549101843",
+      "01:08:14 [N1] LOOKUP key=5 -> finger node=4",
+      "01:08:15 [N1] LOOKUP key=9 -> finger node=8",
+      "01:08:15 [N1] LOOKUP key=8 -> finger node=4",
+      "01:08:15 [N1] LOOKUP key=12 -> finger node=8",
+      "01:08:15 [N1] LOOKUP key=12 -> finger node=8",
+      "01:08:15 [N1] SENT to=12 address=127.0.0.1:6004 ACK=682ffbcd-4232-4be1-a3db-286e0f5e1388",
+      "01:08:16 [N1] LOOKUP key=5 -> finger node=4",
+      "01:08:17 [N1] LOOKUP key=9 -> finger node=4",
+      "01:08:18 [N1] LOOKUP key=12 -> finger node=4",
+      "01:08:18 [N1] SENT to=12 address=127.0.0.1:6004 ACK=93841b7f-aa1c-438a-9f7c-0808ee67bbc1",
+      "01:08:18 [N1] LOOKUP key=8 -> finger node=4",
+      "01:08:18 [N1] LOOKUP key=9 -> finger node=4",
+      "01:08:18 [N1] ADDRESS_UPDATE id=8 address=127.0.0.1:5003 epoch=3853113809736",
+      "01:08:18 [N1] LOOKUP key=5 -> finger node=4",
+      "01:08:18 [N1] LOOKUP key=8 -> finger node=4",
+      "01:08:18 [N1] LOOKUP key=12 -> finger node=8",
+      "01:08:19 [N1] LOOKUP key=9 -> finger node=8"
+    ],
+    "4": [
+      "01:08:09 [N4] JOIN qua 127.0.0.1:5001; successor=1",
+      "01:08:09 [N4] READY id=4 address=127.0.0.1:5002; Ctrl+C để dừng",
+      "01:08:09 [N4] ADDRESS_UPDATE id=8 address=127.0.0.1:5003 epoch=3844254065422",
+      "01:08:09 [N4] ADDRESS_UPDATE id=12 address=127.0.0.1:5004 epoch=3844346465500",
+      "01:08:09 [N4] LOOKUP key=1 -> finger node=12",
+      "01:08:11 [N4] LOOKUP key=12 -> finger node=8",
+      "01:08:12 [N4] LOOKUP key=1 -> finger node=12",
+      "01:08:12 [N4] LOOKUP key=12 -> finger node=8",
+      "01:08:13 [N4] LOOKUP key=12 -> finger node=8",
+      "01:08:13 [N4] ADDRESS_UPDATE id=12 address=127.0.0.1:6004 epoch=3848549101843",
+      "01:08:15 [N4] LOOKUP key=12 -> finger node=8",
+      "01:08:15 [N4] LOOKUP key=1 -> finger node=12",
+      "01:08:15 [N4] LOOKUP key=12 -> finger node=8",
+      "01:08:16 [N4] TIMEOUT node=8 address=127.0.0.1:5003; bỏ tham chiếu lỗi",
+      "01:08:16 [N4] TIMEOUT node=8 address=127.0.0.1:5003; bỏ tham chiếu lỗi",
+      "01:08:18 [N4] ADDRESS_UPDATE id=8 address=127.0.0.1:5003 epoch=3853113809736",
+      "01:08:18 [N4] LOOKUP key=1 -> finger node=12",
+      "01:08:18 [N4] LOOKUP key=12 -> finger node=8",
+      "01:08:19 [N4] LOOKUP key=12 -> finger node=8"
+    ],
+    "8": [
+      "01:08:09 [N8] JOIN qua 127.0.0.1:5001; successor=1",
+      "01:08:09 [N8] READY id=8 address=127.0.0.1:5003; Ctrl+C để dừng",
+      "01:08:11 [N8] LOOKUP key=0 -> finger node=12",
+      "01:08:12 [N8] LOOKUP key=1 -> finger node=12",
+      "01:08:12 [N8] LOOKUP key=4 -> finger node=1",
+      "01:08:13 [N8] TIMEOUT node=12 address=127.0.0.1:5004; bỏ tham chiếu lỗi",
+      "01:08:13 [N8] TIMEOUT node=12 address=127.0.0.1:5004; bỏ tham chiếu lỗi",
+      "01:08:13 [N8] ADDRESS_UPDATE id=12 address=127.0.0.1:6004 epoch=3848549101843",
+      "01:08:15 [N8] LOOKUP key=0 -> finger node=12",
+      "01:08:18 [N8] JOIN qua 127.0.0.1:5001; successor=12",
+      "01:08:18 [N8] READY id=8 address=127.0.0.1:5003; Ctrl+C để dừng",
+      "01:08:20 [N8] LOOKUP key=0 -> finger node=12"
+    ],
+    "12": [
+      "01:08:09 [N12] JOIN qua 127.0.0.1:5001; successor=1",
+      "01:08:09 [N12] READY id=12 address=127.0.0.1:5004; Ctrl+C để dừng",
+      "01:08:09 [N12] LOOKUP key=4 -> finger node=1",
+      "01:08:09 [N12] LOOKUP key=8 -> finger node=1",
+      "01:08:11 [N12] LOOKUP key=4 -> finger node=1",
+      "01:08:12 [N12] RECEIVED from=N1 message='Tin thử RPC A → D'",
+      "01:08:13 [N12] LOOKUP key=4 -> finger node=1",
+      "01:08:13 [N12] LOOKUP key=8 -> finger node=4",
+      "01:08:13 [N12] STOPPED",
+      "01:08:13 [N12] JOIN qua 127.0.0.1:5001; successor=1",
+      "01:08:13 [N12] READY id=12 address=127.0.0.1:6004; Ctrl+C để dừng",
+      "01:08:15 [N12] LOOKUP key=4 -> finger node=1",
+      "01:08:15 [N12] RECEIVED from=N1 message='Tin sau khi D đổi port'",
+      "01:08:17 [N12] LOOKUP key=4 -> finger node=1",
+      "01:08:17 [N12] LOOKUP key=8 -> finger node=4",
+      "01:08:17 [N12] LOOKUP key=4 -> finger node=1",
+      "01:08:18 [N12] RECEIVED from=N1 message='Gửi khi C offline'",
+      "01:08:18 [N12] ADDRESS_UPDATE id=8 address=127.0.0.1:5003 epoch=3853113809736",
+      "01:08:19 [N12] LOOKUP key=4 -> finger node=1",
+      "01:08:20 [N12] LOOKUP key=4 -> finger node=1",
+      "01:08:20 [N12] LOOKUP key=8 -> finger node=4"
+    ]
+  }
+}

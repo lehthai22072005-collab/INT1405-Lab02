@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lab 02 · Chord Playground</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
+</head>
+<body>
+<main>
+  <header><div class="app-title"><a href="/" class="brand">DS<span> / LABS</span></a><h1>02 <span>Chord Playground</span></h1></div><div class="header-right"><span class="connection" id="connection">Đang kết nối…</span><span class="tiny-tag">Python · TCP · RAM</span></div></header>
+  <section class="scenarios" aria-label="Ba tình huống demo">
+    <article class="scenario"><div class="step"><b>01</b><span>Khởi động & gửi tin</span></div><button class="primary action" id="start-all">Khởi động 4 node <span>↗</span></button></article>
+    <article class="scenario"><div class="step"><b>02</b><span>Đổi địa chỉ, giữ ID</span></div><form id="move-form"><label class="sr-only" for="move-node">Node chuyển nhà</label><select id="move-node"><option value="12">D · ID 12</option><option value="8">C · ID 8</option><option value="4">B · ID 4</option><option value="1">A · ID 1</option></select><label class="sr-only" for="move-port">Port mới</label><input id="move-port" type="number" min="1024" max="65535" value="6004" required aria-label="Port mới"><button class="secondary action" type="submit">Chuyển</button></form></article>
+    <article class="scenario"><div class="step"><b>03</b><span>Ngắt node, phục hồi vòng</span></div><form id="crash-form"><label class="sr-only" for="crash-node">Node cần ngắt</label><select id="crash-node"><option value="8">C · ID 8</option><option value="12">D · ID 12</option><option value="4">B · ID 4</option><option value="1">A · ID 1</option></select><button class="danger action" type="submit">Ngắt node</button></form></article>
+  </section>
+  <div class="notice" id="notice" role="status" aria-live="polite">Bấm “Khởi động 4 node” để bắt đầu. Chọn một node để xem chi tiết.</div>
+  <section class="nodes" id="nodes" aria-label="Trạng thái node"></section>
+  <section class="workspace" data-view="topology">
+    <article class="panel topology"><div class="panel-heading"><h2>Vòng Chord <small>ID 0–15</small></h2><span class="pill" id="ring-status">Chưa có vòng</span></div><svg id="ring" viewBox="0 0 560 465" role="img" aria-label="Vòng Chord 16 vị trí và các node đang chạy"></svg><div class="legend"><span><i class="legend-live"></i>Online</span><span><i class="legend-dead"></i>Offline</span><span><i class="legend-route"></i>Lookup vừa chạy</span></div><p class="footnote">Bấm node để xem chi tiết. Mũi tên xanh: successor; nét vàng: đường tra cứu.</p></article>
+    <article class="panel compose"><div class="panel-heading"><h2>Tra cứu & gửi tin</h2><span class="tiny-tag">TCP SOCKET</span></div>
+      <form id="send-form"><div class="two-fields"><div><label for="source">Node gửi</label><select id="source"><option value="1">A · ID 1</option><option value="4">B · ID 4</option><option value="8">C · ID 8</option><option value="12">D · ID 12</option></select></div><div><label for="target">Node nhận</label><select id="target"><option value="12">D · ID 12</option><option value="8">C · ID 8</option><option value="4">B · ID 4</option><option value="1">A · ID 1</option></select></div></div><label for="message">Tin nhắn</label><textarea id="message" rows="2" maxlength="1000" required>Xin chào D, tôi là A!</textarea><button class="primary action" type="submit">Tìm địa chỉ rồi gửi tin <span>→</span></button></form>
+      <form id="lookup-form" class="lookup-form"><label for="lookup-key">Tra cứu khóa <small>Thử khóa 10</small></label><input id="lookup-key" aria-label="Khóa cần tra cứu" type="number" min="0" max="15" value="10" required><button class="secondary action" type="submit">Tra cứu</button></form>
+      <div class="trace-box"><div class="trace-label">KẾT QUẢ & ĐƯỜNG ĐI <span id="elapsed"></span></div><p id="outcome" role="status">Chưa có yêu cầu tra cứu hoặc gửi tin.</p><ol id="trace"></ol></div>
+    </article>
+    <section class="panel detail"><div class="panel-heading"><h2 id="detail-title">Node A · ID 1</h2><div class="detail-actions"><button class="secondary action" id="restart" title="Khởi động lại node đang chọn">Bật lại</button><button class="text-button" id="refresh">Làm mới</button></div></div><div id="detail-state" class="detail-state"></div>
+      <nav class="tabs inspector-tabs" aria-label="Thông tin node" role="tablist"><button class="active" role="tab" id="tab-routing" aria-selected="true" aria-controls="view-routing" data-inspector="routing">Finger table</button><button role="tab" id="tab-registry" aria-selected="false" aria-controls="view-registry" data-inspector="registry">Registry</button><button role="tab" id="tab-inbox" aria-selected="false" aria-controls="view-inbox" data-inspector="inbox">Hộp thư <span id="message-count" class="count">0</span></button></nav>
+      <div class="inspector-body"><section id="view-routing" role="tabpanel" aria-labelledby="tab-routing"><p class="section-note">Mỗi finger trỏ tới successor của vị trí start.</p><div class="table-wrap"><table><thead><tr><th>Bước</th><th>Start</th><th>Node</th><th>Địa chỉ</th></tr></thead><tbody id="fingers"></tbody></table></div><p class="section-note formula">start = (ID + 2ⁱ⁻¹) mod 16</p></section><section id="view-registry" role="tabpanel" aria-labelledby="tab-registry" hidden><p class="section-note">Bản ghi địa chỉ đang giữ, gồm bản chính và bản sao.</p><div id="registry" class="registry"></div></section><section id="view-inbox" role="tabpanel" aria-labelledby="tab-inbox" hidden><p class="section-note">10 tin gần nhất trong RAM. Tắt node sẽ mất tin.</p><div id="inbox" class="inbox"></div></section></div><div class="ram-note"><b>RAM ONLY</b> Khi bật lại, node xây dựng lại định tuyến và bắt đầu với hộp thư trống.</div>
+    </section>
+    <section class="panel activity"><div class="panel-heading"><nav class="tabs log-tabs" aria-label="Nhật ký" role="tablist"><button class="active" role="tab" id="tab-events" aria-selected="true" aria-controls="events" data-log="events">Diễn biến</button><button role="tab" id="tab-tcp" aria-selected="false" aria-controls="tcp-panel" data-log="tcp">Log TCP</button></nav><div class="log-actions"><button id="load-logs" class="text-button" title="Đọc log TCP của node đang chọn">Đọc log</button><button class="danger action" id="stop-all">Dừng tất cả</button></div></div><div id="events" class="events" role="tabpanel" aria-labelledby="tab-events"><p class="empty">Các thao tác sẽ xuất hiện tại đây.</p></div><div id="tcp-panel" role="tabpanel" aria-labelledby="tab-tcp" hidden><pre id="raw-log">Bấm “Đọc log” để xem log của node đang chọn.</pre></div></section>
+  </section>
+  <footer><span>INT1405 · Mini-DHT Registry & Messaging</span><span>4 tiến trình thật · Không dùng database · Port mới mô phỏng đổi địa chỉ</span></footer>
+  <nav class="mobile-nav" aria-label="Khu vực dashboard"><button class="active" data-view="topology">Vòng Chord</button><button data-view="compose">Gửi tin</button><button data-view="detail">Node</button><button data-view="activity">Nhật ký</button></nav>
+</main>
+</body>
+</html>
